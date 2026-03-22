@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect Adventure! 🚀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-title {
+            text-align: center;
+            color: white;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: bounce 1s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.85);
+            font-size: 1.1em;
+            margin-bottom: 25px;
+        }
+
+        /* SCORE BAR */
+        .score-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 12px 30px;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-item {
+            text-align: center;
+            color: white;
+        }
+
+        .score-number {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .score-label {
+            font-size: 0.75em;
+            opacity: 0.85;
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.4);
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #764ba2;
+            border-color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* EXERCISE CARD */
+        .exercise-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .exercise-card.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .exercise-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .exercise-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .exercise-emoji {
+            font-size: 1.5em;
+        }
+
+        /* GRAMMAR TABLE */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .grammar-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 1em;
+        }
+
+        .grammar-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #444;
+        }
+
+        .grammar-table tr:nth-child(even) td {
+            background: #f8f6ff;
+        }
+
+        .grammar-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        /* QUESTIONS */
+        .question-block {
+            background: #f8f6ff;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 10px 0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .answer-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            color: #555;
+        }
+
+        .option-btn:hover {
+            border-color: #764ba2;
+            color: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option-btn.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        /* FILL IN BLANKS */
+        .sentence-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .sentence-row:last-child {
+            border-bottom: none;
+        }
+
+        .sentence-num {
+            background: #764ba2;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .fill-input {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.95em;
+            width: 160px;
+            outline: none;
+            transition: all 0.3s;
+            color: #333;
+        }
+
+        .fill-input:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118,75,162,0.15);
+        }
+
+        .fill-input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .fill-input.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .sentence-text {
+            color: #444;
+            font-size: 0.95em;
+        }
+
+        .verb-hint {
+            background: #e8e0ff;
+            color: #764ba2;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+
+        /* IRREGULAR VERBS GAME */
+        .verb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .verb-card {
+            background: linear-gradient(135deg, #f8f6ff, #ede8ff);
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .verb-card:hover {
+            border-color: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(118,75,162,0.2);
+        }
+
+        .verb-base {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .verb-input {
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            padding: 5px 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.9em;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .verb-input:focus {
+            border-color: #764ba2;
+        }
+
+        .verb-input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .verb-input.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        /* BUTTONS */
+        .check-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(118,75,162,0.3);
+        }
+
+        .check-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(118,75,162,0.4);
+        }
+
+        .check-btn:active {
+            transform: translateY(0);
+        }
+
+        .reset-btn {
+            background: #f0f0f0;
+            color: #666;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #e0e0e0;
+        }
+
+        /* FEEDBACK */
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        .feedback-box.partial {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+            display: block;
+        }
+
+        .feedback-box.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+            display: block;
+        }
+
+        /* WORD BOX */
+        .word-box {
+            background: #f0ecff;
+            border: 2px dashed #764ba2;
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .word-chip {
+            background: white;
+            border: 2px solid #764ba2;
+            color: #764ba2;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .word-chip:hover {
+            background: #764ba2;
+            color: white;
+        }
+
+        .word-chip.used {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* BRAIN TEASER */
+        .clue-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .clue-list li {
+            padding: 8px 15px;
+            margin: 5px 0;
+            background: #f8f6ff;
+            border-left: 4px solid #764ba2;
+            border-radius: 0 8px 8px 0;
+            color: #444;
+            font-size: 0.95em;
+        }
+
+        .person-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .person-card {
+            background: #f8f6ff;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .person-name {
+            font-weight: 700;
+            color: #764ba2;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .city-select {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9em;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .city-select:focus {
+            border-color: #764ba2;
+        }
+
+        .city-select.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .city-select.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        /* PROGRESS */
+        .progress-bar-container {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* CONFETTI */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* STARS */
+        .stars-display {
+            font-size: 1.5em;
+            margin: 5px 0;
+        }
+
+        /* HINT BOX */
+        .hint-box {
+            background: #fff8e1;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: #856404;
+        }
+
+        .hint-toggle {
+            background: #fff8e1;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 6px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .hint-toggle:hover {
+            background: #ffc107;
+            color: white;
+        }
+
+        /* DRAG AND DROP */
+        .drag-sentence {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px;
+            background: #f8f6ff;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        .drop-zone {
+            min-width: 100px;
+            height: 35px;
+            border: 2px dashed #764ba2;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+            font-size: 0.9em;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .drop-zone.filled {
+            border-style: solid;
+            background: #e8e0ff;
+            color: #764ba2;
+            font-weight: 600;
+        }
+
+        .drop-zone.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .drop-zone.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .main-title { font-size: 1.6em; }
+            .exercise-card { padding: 20px 15px; }
+            .person-grid { grid-template-columns: 1fr 1fr; }
+            .verb-grid { grid-template-columns: repeat(2, 1fr); }
+            .tabs { gap: 5px; }
+            .tab-btn { padding: 8px 12px; font-size: 0.8em; }
+        }
+
+        /* ANIMATION FOR CORRECT */
+        @keyframes popIn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .pop-animation {
+            animation: popIn 0.3s ease;
+        }
+
+        /* CELEBRITY ARTICLE */
+        .article-box {
+            background: linear-gradient(135deg, #fff9f0, #fff3e0);
+            border: 2px solid #ff9800;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .article-title {
+            color: #e65100;
+            font-size: 1.3em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .article-text {
+            line-height: 1.8;
+            color: #444;
+            font-size: 0.95em;
+        }
+
+        .article-blank {
+            display: inline-block;
+            min-width: 120px;
+            border-bottom: 2px solid #ff9800;
+            padding: 2px 8px;
+            margin: 0 3px;
+            text-align: center;
+        }
+
+        .article-input {
+            border: none;
+            border-bottom: 2px solid #ff9800;
+            background: transparent;
+            padding: 2px 8px;
+            min-width: 120px;
+            font-size: 0.95em;
+            outline: none;
+            text-align: center;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .article-input:focus {
+            border-bottom-color: #764ba2;
+        }
+
+        .article-input.correct {
+            border-bottom-color: #28a745;
+            color: #155724;
+            font-weight: 600;
+        }
+
+        .article-input.wrong {
+            border-bottom-color: #dc3545;
+            color: #721c24;
+        }
+
+        /* BEEN AND GONE */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 5px solid #1976d2;
+            border-radius: 0 12px 12px 0;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+
+        .info-box-title {
+            font-weight: 800;
+            color: #1565c0;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .info-box p {
+            color: #1565c0;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .info-box .example {
+            font-style: italic;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<h1 class="main-title">🚀 Present Perfect Adventure!</h1>
+<p class="subtitle">Grammar Practice • Level A1 • 7th Grade</p>
+
+<!-- SCORE BAR -->
+<div class="score-bar">
+    <div class="score-item">
+        <div class="score-number" id="totalScore">0</div>
+        <div class="score-label">⭐ Points</div>
+    </div>
+    <div class="score-item">
+        <div class="score-number" id="correctCount">0</div>
+        <div class="score-label">✅ Correct</div>
+    </div>
+    <div class="score-item">
+        <div class="score-number" id="exercisesDone">0</div>
+        <div class="score-label">📝 Done</div>
+    </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="showTab(1)">📖 Ex.1 Grammar</button>
+    <button class="tab-btn" onclick="showTab(2)">✏️ Ex.2 Fill in</button>
+    <button class="tab-btn" onclick="showTab(3)">🔤 Ex.3 Verbs</button>
+    <button class="tab-btn" onclick="showTab(4)">🏗️ Ex.4 Build</button>
+    <button class="tab-btn" onclick="showTab(7)">🌟 Ex.7 Article</button>
+    <button class="tab-btn" onclick="showTab(8)">🧩 Ex.8 Puzzle</button>
+</div>
+
+<!-- ==================== EXERCISE 1 ==================== -->
+<div class="exercise-card active" id="tab-1">
+    <div class="exercise-header">
+        <div class="exercise-number">1</div>
+        <div>
+            <div class="exercise-title">Read the table. Answer the questions! 📖</div>
+        </div>
+        <div class="exercise-emoji">🤔</div>
+    </div>
+
+    <table class="grammar-table">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>have</th>
+                <th>Past Participle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>I / you / we / they</td>
+                <td><span class="highlight">have</span> / <span class="highlight">haven't</span></td>
+                <td><span class="highlight">met</span> a lot of celebrities.<br><span class="highlight">acted</span> in a West End play.</td>
+            </tr>
+            <tr>
+                <td>he / she / it</td>
+                <td><span class="highlight">has</span> / <span class="highlight">hasn't</span></td>
+                <td><span class="highlight">taken</span> dance classes.<br><span class="highlight">written</span> all the stories.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div id="q1-block" class="question-block">
+        <div class="question-text">1️⃣ Are the sentences about things in the past or now?</div>
+        <div class="answer-options">
+            <button class="option-btn" onclick="answerQ(this, false, 'q1')">Only the past</button>
+            <button class="option-btn" onclick="answerQ(this, true, 'q1')">The past with a connection to now</button>
+            <button class="option-btn" onclick="answerQ(this, false, 'q1')">Only the present</button>
+        </div>
+        <div id="q1-fb" style="margin-top:8px; font-size:0.85em; color:#28a745; display:none;">✅ Correct! Present Perfect connects past actions to the present!</div>
+    </div>
+
+    <div id="q2-block" class="question-block" style="margin-top:10px;">
+        <div class="question-text">2️⃣ Do we know exactly WHEN these things happened?</div>
+        <div class="answer-options">
+            <button class="option-btn" onclick="answerQ(this, false, 'q2')">Yes, always</button>
+            <button class="option-btn" onclick="answerQ(this, true, 'q2')">No, we don't</button>
+            <button class="option-btn" onclick="answerQ(this, false, 'q2')">Sometimes yes</button>
+        </div>
+        <div id="q2-fb" style="margin-top:8px; font-size:0.85em; color:#28a745; display:none;">✅ Right! We don't say exactly when — just that it happened!</div>
+    </div>
+
+    <div id="q3-block" class="question-block" style="margin-top:10px;">
+        <div class="question-text">3️⃣ How do we make Present Perfect? Choose the correct formula:</div>
+        <div class="answer-options">
+            <button class="option-btn" onclick="answerQ(this, false, 'q3')">Subject + did + verb</button>
+            <button class="option-btn" onclick="answerQ(this, true, 'q3')">Subject + have/has + past participle</button>
+            <button class="option-btn" onclick="answerQ(this, false, 'q3')">Subject + is/are + verb+ing</button>
+        </div>
+        <div id="q3-fb" style="margin-top:8px; font-size:0.85em; color:#28a745; display:none;">✅ Perfect! have/has + past participle = Present Perfect!</div>
+    </div>
+
+    <div id="q4-block" class="question-block" style="margin-top:10px;">
+        <div class="question-text">4️⃣ Which past participle in the table is REGULAR?</div>
+        <div class="answer-options">
+            <button class="option-btn" onclick="answerQ(this, false, 'q4')">met</button>
+            <button class="option-btn" onclick="answerQ(this, true, 'q4')">acted</button>
+            <button class="option-btn" onclick="answerQ(this, false, 'q4')">taken</button>
+            <button class="option-btn" onclick="answerQ(this, false, 'q4')">written</button>
+        </div>
+        <div id="q4-fb" style="margin-top:8px; font-size:0.85em; color:#28a745; display:none;">✅ Yes! "acted" is regular — we just add -ed to the base verb!</div>
+    </div>
+
+    <div class="feedback-box" id="ex1-feedback"></div>
+</div>
+
+<!-- ==================== EXERCISE 2 ==================== -->
+<div class="exercise-card" id="tab-2">
+    <div class="exercise-header">
+        <div class="exercise-number">2</div>
+        <div>
+            <div class="exercise-title">Complete with affirmative or negative have + past participle ✏️</div>
+        </div>
+        <div class="exercise-emoji">🌍</div>
+    </div>
+
+    <button class="hint-toggle" onclick="toggleHint('hint2')">💡 Show hint</button>
+    <div class="hint-box" id="hint2" style="display:none;">
+        <strong>Remember:</strong> ➕ Affirmative: have/has + past participle<br>
+        ➖ Negative: haven't/hasn't + past participle<br>
+        Regular verbs: add <strong>-ed</strong> (visit → visited, play → played, travel → travelled)
+    </div>
+
+    <div id="ex2-sentences"></div>
+
+    <button class="check-btn" onclick="checkEx2()">✅ Check Answers</button>
+    <button class="reset-btn" onclick="resetEx2()">🔄 Reset</button>
+    <div class="feedback-box" id="ex2-feedback"></div>
+</div>
+
+<!-- ==================== EXERCISE 3 ==================== -->
+<div class="exercise-card" id="tab-3">
+    <div class="exercise-header">
+        <div class="exercise-number">3</div>
+        <div>
+            <div class="exercise-title">Irregular Verbs Challenge! 🔤 Write the past participles</div>
+        </div>
+        <div class="exercise-emoji">💪</div>
+    </div>
+
+    <button class="hint-toggle" onclick="toggleHint('hint3')">💡 Show hint</button>
+    <div class="hint-box" id="hint3" style="display:none;">
+        <strong>Examples given:</strong> be → <strong>been</strong> &nbsp;|&nbsp; do → <strong>done</strong><br>
+        These are IRREGULAR — you need to memorise them! 🧠
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="ex3-progress" style="width:0%"></div>
+    </div>
+    <p style="font-size:0.85em; color:#888; margin-bottom:10px;" id="ex3-progress-text">0 / 10 correct</p>
+
+    <div class="verb-grid" id="ex3-grid"></div>
+
+    <button class="check-btn" onclick="checkEx3()">✅ Check All</button>
+    <button class="reset-btn" onclick="resetEx3()">🔄 Reset</button>
+    <div class="feedback-box" id="ex3-feedback"></div>
+</div>
+
+<!-- ==================== EXERCISE 4 ==================== -->
+<div class="exercise-card" id="tab-4">
+    <div class="exercise-header">
+        <div class="exercise-number">4</div>
+        <div>
+            <div class="exercise-title">Build sentences in Present Perfect! 🏗️</div>
+        </div>
+        <div class="exercise-emoji">🔨</div>
+    </div>
+
+    <button class="hint-toggle" onclick="toggleHint('hint4')">💡 Show hint</button>
+    <div class="hint-box" id="hint4" style="display:none;">
+        <strong>Formula:</strong> Subject + haven't/hasn't + past participle + ...<br>
+        All sentences here are NEGATIVE! Use <em>not</em> as a clue 😉
+    </div>
+
+    <div class="info-box">
+        <div class="info-box-title">🔵 been and gone</div>
+        <p><em>Go</em> has two past participles: <strong>been</strong> and <strong>gone</strong>.</p>
+        <p class="example">Donna <strong>has gone</strong> to a concert. (She's there now.)</p>
+        <p class="example">I'<strong>ve been</strong> to Scotland twice. (I'm not there now.)</p>
+    </div>
+
+    <div id="ex4-sentences"></div>
+
+    <button class="check-btn" onclick="checkEx4()">✅ Check Answers</button>
+    <button class="reset-btn" onclick="resetEx4()">🔄 Reset</button>
+    <div class="feedback-box" id="ex4-feedback"></div>
+</div>
+
+<!-- ==================== EXERCISE 7 ==================== -->
+<div class="exercise-card" id="tab-7">
+    <div class="exercise-header">
+        <div class="exercise-number">7</div>
+        <div>
+            <div class="exercise-title">Famous Adventurers — Complete the article! 🌟</div>
+        </div>
+        <div class="exercise-emoji">🎬</div>
+    </div>
+
+    <div class="word-box" id="ex7-wordbox">
+        <span class="word-chip" id="chip-do" onclick="selectChip('do')">do</span>
+        <span class="word-chip" id="chip-eat" onclick="selectChip('eat')">eat</span>
+        <span class="word-chip" id="chip-go" onclick="selectChip('go')">go</span>
+        <span class="word-chip" id="chip-notdrink" onclick="selectChip('not drink')">not drink</span>
+        <span class="word-chip" id="chip-notspend" onclick="selectChip('not spend')">not spend</span>
+        <span class="word-chip" id="chip-nottry" onclick="selectChip('not try')">not try</span>
+        <span class="word-chip" id="chip-swim" onclick="selectChip('swim')">swim</span>
+        <span class="word-chip" id="chip-take" onclick="selectChip('take')">take</span>
+    </div>
+
+    <p style="font-size:0.85em; color:#888; margin-bottom:10px;">👆 Click a word, then click a blank to fill it in</p>
+
+    <div class="article-box">
+        <div class="article-title">⭐ Famous Adventurers</div>
+        <div class="article-text" id="article-text">
+            You'd be surprised how many famous people like doing unusual things. Both Katy Perry and Justin Bieber 
+            <span class="article-blank drop-zone" id="blank-1" onclick="fillBlank(1)">1 ___</span> 
+            a bungee jump in New Zealand. Taylor Swift 
+            <span class="article-blank drop-zone" id="blank-2" onclick="fillBlank(2)">2 ___</span> 
+            a selfie with a kangaroo, and Rihanna 
+            <span class="article-blank drop-zone" id="blank-3" onclick="fillBlank(3)">3 ___</span> 
+            with sharks. Orlando Bloom 
+            <span class="article-blank drop-zone" id="blank-4" onclick="fillBlank(4)">4 ___</span> 
+            all his time making films, he 
+            <span class="article-blank drop-zone" id="blank-5" onclick="fillBlank(5)">5 ___</span> 
+            to Antarctica and tried snowboarding there too! Salma Hayek 
+            <span class="article-blank drop-zone" id="blank-6" onclick="fillBlank(6)">6 ___</span> 
+            all kinds of insects — she loves them! (I know they're on the menu in some countries, but I 
+            <span class="article-blank drop-zone" id="blank-7" onclick="fillBlank(7)">7 ___</span> 
+            them!)
+        </div>
+    </div>
+
+    <button class="check-btn" onclick="checkEx7()">✅ Check Article</button>
+    <button class="reset-btn" onclick="resetEx7()">🔄 Reset</button>
+    <div class="feedback-box" id="ex7-feedback"></div>
+</div>
+
+<!-- ==================== EXERCISE 8 ==================== -->
+<div class="exercise-card" id="tab-8">
+    <div class="exercise-header">
+        <div class="exercise-number">8</div>
+        <div>
+            <div class="exercise-title">🧩 Brain Teaser! Who visited which city?</div>
+        </div>
+        <div class="exercise-emoji">🗺️</div>
+    </div>
+
+    <p style="color:#555; margin-bottom:10px; font-size:0.95em;">
+        Annie, Hugo, Ari and Maya live in New York. They have each visited one city — Tokyo, London, Los Angeles or Paris. Read the clues!
+    </p>
+
+    <ul class="clue-list">
+        <li>🔴 Annie hasn't been to Japan.</li>
+        <li>🔵 Hugo has travelled to Europe.</li>
+        <li>🟡 Ari has never visited a different country.</li>
+        <li>🔴 Annie has seen the Eiffel Tower.</li>
+        <li>🟢 Maya has tried sushi where it's a typical dish.</li>
+    </ul>
+
+    <p style="font-weight:700; color:#764ba2; margin-bottom:10px;">🗺️ Match each person to their city:</p>
+
+    <div class="person-grid">
+        <div class="person-card">
+            <div class="person-name">👩 Annie</div>
+            <select class="city-select" id="annie-city">
+                <option value="">Choose city...</option>
+                <option value="Tokyo">Tokyo 🇯🇵</option>
+                <option value="London">London 🇬🇧</option>
+                <option value="Los Angeles">Los Angeles 🇺🇸</option>
+                <option value="Paris">Paris 🇫🇷</option>
+            </select>
+        </div>
+        <div class="person-card">
+            <div class="person-name">👨 Hugo</div>
+            <select class="city-select" id="hugo-city">
+                <option value="">Choose city...</option>
+                <option value="Tokyo">Tokyo 🇯🇵</option>
+                <option value="London">London 🇬🇧</option>
+                <option value="Los Angeles">Los Angeles 🇺🇸</option>
+                <option value="Paris">Paris 🇫🇷</option>
+            </select>
+        </div>
+        <div class="person-card">
+            <div class="person-name">🧑 Ari</div>
+            <select class="city-select" id="ari-city">
+                <option value="">Choose city...</option>
+                <option value="Tokyo">Tokyo 🇯🇵</option>
+                <option value="London">London 🇬🇧</option>
+                <option value="Los Angeles">Los Angeles 🇺🇸</option>
+                <option value="Paris">Paris 🇫🇷</option>
+            </select>
+        </div>
+        <div class="person-card">
+            <div class="person-name">👩 Maya</div>
+            <select class="city-select" id="maya-city">
+                <option value="">Choose city...</option>
+                <option value="Tokyo">Tokyo 🇯🇵</option>
+                <option value="London">London 🇬🇧</option>
+                <option value="Los Angeles">Los Angeles 🇺🇸</option>
+                <option value="Paris">Paris 🇫🇷</option>
+            </select>
+        </div>
+    </div>
+
+    <button class="check-btn" onclick="checkEx8()">🔍 Solve the Puzzle!</button>
+    <button class="reset-btn" onclick="resetEx8()">🔄 Reset</button>
+    <div class="feedback-box" id="ex8-feedback"></div>
+</div>
+
+<script>
+// ==================== GLOBAL STATE ====================
+let totalScore = 0;
+let correctAnswers = 0;
+let exercisesDone = 0;
+let selectedChip = null;
+
+function updateScore(points, correct) {
+    totalScore += points;
+    correctAnswers += correct;
+    exercisesDone++;
+    document.getElementById('totalScore').textContent = totalScore;
+    document.getElementById('correctCount').textContent = correctAnswers;
+    document.getElementById('exercisesDone').textContent = exercisesDone;
+}
+
+function showTab(num) {
+    document.querySelectorAll('.exercise-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + num).classList.add('active');
+    document.querySelectorAll('.tab-btn')[getTabIndex(num)].classList.add('active');
+}
+
+function getTabIndex(num) {
+    const order = [1, 2, 3, 4, 7, 8];
+    return order.indexOf(num);
+}
+
+function toggleHint(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== CONFETTI ====================
+function launchConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#667eea', '#764ba2', '#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff'];
+    for (let i = 0; i < 60; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-20px';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.width = (Math.random() * 10 + 5) + 'px';
+        piece.style.height = (Math.random() * 10 + 5) + 'px';
+        piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+        piece.style.animationDelay = Math.random() * 0.5 + 's';
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 3500);
+    }
+}
+
+// ==================== EXERCISE 1 ====================
+const q1Answered = {};
+
+function answerQ(btn, isCorrect, qId) {
+    if (q1Answered[qId]) return;
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.option-btn').forEach(b => {
+        b.style.pointerEvents = 'none';
+    });
+    if (isCorrect) {
+        btn.classList.add('correct');
+        document.getElementById(qId + '-fb').style.display = 'block';
+        q1Answered[qId] = true;
+        updateScore(10, 1);
+        btn.classList.add('pop-animation');
+    } else {
+        btn.classList.add('wrong');
+        setTimeout(() => {
+            btn.classList.remove('wrong');
+            btn.style.pointerEvents = 'auto';
+            parent.querySelectorAll('.option-btn').forEach(b => {
+                b.style.pointerEvents = 'auto';
+            });
+        }, 800);
+    }
+}
+
+// ==================== EXERCISE 2 ====================
+const ex2Data = [
+    { subject: 'She', neg: false, verb: 'visit', answer: 'has visited', rest: 'cities all over the world.' },
+    { subject: 'I', neg: true, verb: 'try', answer: "haven't tried", rest: 'zip lining.' },
+    { subject: 'They', neg: false, verb: 'play', answer: 'have played', rest: 'baseball.' },
+    { subject: 'He', neg: true, verb: 'stay', answer: "hasn't stayed", rest: 'in a big hotel.' },
+    { subject: 'We', neg: false, verb: 'travel', answer: 'have travelled', rest: 'to another continent.' }
+];
+
+function buildEx2() {
+    const container = document.getElementById('ex2-sentences');
+    container.innerHTML = '';
+    ex2Data.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'sentence-row';
+        row.innerHTML = `
+            <div class="sentence-num">${i + 1}</div>
+            <span class="sentence-text">${item.subject} (…)</span>
+            <span class="verb-hint">${item.verb}</span>
+            <input type="text" class="fill-input" id="ex2-${i}" placeholder="have/has + participle" autocomplete="off">
+            <span class="sentence-text">${item.rest}</span>
+        `;
+        container.appendChild(row);
+    });
+}
+
+function checkEx2() {
+    let correct = 0;
+    ex2Data.forEach((item, i) => {
+        const input = document.getElementById('ex2-' + i);
+        const val = input.value.trim().toLowerCase();
+        const ans = item.answer.toLowerCase();
+        if (val === ans) {
+            input.classList.remove('wrong');
+            input.classList.add('correct');
+            correct++;
+        } else {
+            input.classList.remove('correct');
+            input.classList.add('wrong');
+            input.placeholder = '→ ' + item.answer;
+        }
+    });
+    showFeedback('ex2-feedback', correct, ex2Data.length);
+    updateScore(correct * 10, correct);
+    if (correct === ex2Data.length) launchConfetti();
+}
+
+function resetEx2() {
+    ex2Data.forEach((_, i) => {
+        const input = document.getElementById('ex2-' + i);
+        input.value = '';
+        input.className = 'fill-input';
+        input.placeholder = 'have/has + participle';
+    });
+    document.getElementById('ex2-feedback').className = 'feedback-box';
+}
+
+// ==================== EXERCISE 3 ====================
+const ex3Verbs = [
+    { base: 'be', answer: 'been' },
+    { base: 'do', answer: 'done' },
+    { base: 'eat', answer: 'eaten' },
+    { base: 'fly', answer: 'flown' },
+    { base: 'give', answer: 'given' },
+    { base: 'have', answer: 'had' },
+    { base: 'make', answer: 'made' },
+    { base: 'meet', answer: 'met' },
+    { base: 'see', answer: 'seen' },
+    { base: 'sing', answer: 'sung' },
+    { base: 'sleep', answer: 'slept' },
+    { base: 'swim', answer: 'swum' },
+    { base: 'take', answer: 'taken' },
+    { base: 'write', answer: 'written' }
+];
+
+function buildEx3() {
+    const grid = document.getElementById('ex3-grid');
+    grid.innerHTML = '';
+    ex3Verbs.forEach((v, i) => {
+        const card = document.createElement('div');
+        card.className = 'verb-card';
+        card.innerHTML = `
+            <div class="verb-base">${v.base}</div>
+            <div style="font-size:0.75em; color:#999; margin-bottom:6px;">→ past participle</div>
+            <input type="text" class="verb-input" id="ex3-${i}" placeholder="type here..." autocomplete="off"
+                   oninput="checkSingleVerb(${i})">
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function checkSingleVerb(i) {
+    const input = document.getElementById('ex3-' + i);
+    const val = input.value.trim().toLowerCase();
+    if (val === ex3Verbs[i].answer) {
+        input.classList.add('correct');
+        input.classList.remove('wrong');
+        updateEx3Progress();
+    } else {
+        input.classList.remove('correct');
+    }
+}
+
+function updateEx3Progress() {
+    let correct = 0;
+    ex3Verbs.forEach((_, i) => {
+        const input = document.getElementById('ex3-' + i);
+        if (input && input.classList.contains('correct')) correct++;
+    });
+    const pct = Math.round((correct / ex3Verbs.length) * 100);
+    document.getElementById('ex3-progress').style.width = pct + '%';
+    document.getElementById('ex3-progress-text').textContent = correct + ' / ' + ex3Verbs.length + ' correct';
+    if (correct === ex3Verbs.length) launchConfetti();
+}
+
+function checkEx3() {
+    let correct = 0;
+    ex3Verbs.forEach((v, i) => {
+        const input = document.getElementById('ex3-' + i);
+        const val = input.value.trim().toLowerCase();
+        if (val === v.answer) {
+            input.classList.add('correct');
+            input.classList.remove('wrong');
+            correct++;
+        } else {
+            input.classList.remove('correct');
+            input.classList.add('wrong');
+            input.value = '';
+            input.placeholder = '→ ' + v.answer;
+        }
+    });
+    updateEx3Progress();
+    showFeedback('ex3-feedback', correct, ex3Verbs.length);
+    updateScore(correct * 8, correct);
+}
+
+function resetEx3() {
+    ex3Verbs.forEach((_, i) => {
+        const input = document.getElementById('ex3-' + i);
+        input.value = '';
+        input.className = 'verb-input';
+        input.placeholder = 'type here...';
+    });
+    document.getElementById('ex3-progress').style.width = '0%';
+    document.getElementById('ex3-progress-text').textContent = '0 / ' + ex3Verbs.length + ' correct';
+    document.getElementById('ex3-feedback').className = 'feedback-box';
+}
+
+// ==================== EXERCISE 4 ====================
+const ex4Data = [
+    { prompt: 'I / not eat / Thai food', answer: "I haven't eaten Thai food.", hint: "haven't + eaten" },
+    { prompt: 'My friends / swim / in the sea', answer: "My friends have swum in the sea.", hint: "have + swum" },
+    { prompt: 'My cousin / not take / any dance classes', answer: "My cousin hasn't taken any dance classes.", hint: "hasn't + taken" },
+    { prompt: 'We / not write / a book', answer: "We haven't written a book.", hint: "haven't + written" },
+    { prompt: 'My aunt / do / a bungee jump', answer: "My aunt has done a bungee jump.", hint: "has + done" },
+    { prompt: 'I / not meet / anyone famous', answer: "I haven't met anyone famous.", hint: "haven't + met" }
+];
+
+function buildEx4() {
+    const container = document.getElementById('ex4-sentences');
+    container.innerHTML = '';
+    ex4Data.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.style.marginBottom = '12px';
+        row.innerHTML = `
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px; background:#f8f6ff; border-radius:10px;">
+                <div class="sentence-num">${i + 1}</div>
+                <span style="color:#764ba2; font-weight:600; font-size:0.9em;">${item.prompt}</span>
+                <span style="color:#999; font-size:0.8em;">→</span>
+                <input type="text" class="fill-input" id="ex4-${i}" placeholder="Write the full sentence..." 
+                       style="width:280px;" autocomplete="off">
+                <span style="font-size:0.75em; color:#bbb;">Hint: ${item.hint}</span>
+            </div>
+        `;
+        container.appendChild(row);
+    });
+}
+
+function checkEx4() {
+    let correct = 0;
+    ex4Data.forEach((item, i) => {
+        const input = document.getElementById('ex4-' + i);
+        const val = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const ans = item.answer.toLowerCase().replace(/[.]/g, '').replace(/\s+/g, ' ');
+        const valClean = val.replace(/[.]/g, '');
+        if (valClean === ans) {
+            input.classList.remove('wrong');
+            input.classList.add('correct');
+            correct++;
+        } else {
+            input.classList.remove('correct');
+            input.classList.add('wrong');
+            input.placeholder = item.answer;
+        }
+    });
+    showFeedback('ex4-feedback', correct, ex4Data.length);
+    updateScore(correct * 12, correct);
+    if (correct === ex4Data.length) launchConfetti();
+}
+
+function resetEx4() {
+    ex4Data.forEach((_, i) => {
+        const input = document.getElementById('ex4-' + i);
+        input.value = '';
+        input.className = 'fill-input';
+        input.placeholder = 'Write the full sentence...';
+        input.style.width = '280px';
+    });
+    document.getElementById('ex4-feedback').className = 'feedback-box';
+}
+
+// ==================== EXERCISE 7 ====================
+const ex7Answers = {
+    1: { verb: 'go', subject: 'they', form: "have done" },
+    2: { verb: 'take', subject: 'she', form: "has taken" },
+    3: { verb: 'swim', subject: 'she', form: "has swum" },
+    4: { verb: 'not spend', subject: 'he', form: "hasn't spent" },
+    5: { verb: 'go', subject: 'he', form: "has gone" },
+    6: { verb: 'eat', subject: 'she', form: "has eaten" },
+    7: { verb: 'not try', subject: 'i', form: "haven't tried" }
+};
+
+// Correct answers for blanks
+const ex7Correct = {
+    1: "have done",
+    2: "has taken",
+    3: "has swum",
+    4: "hasn't spent",
+    5: "has gone",
+    6: "has eaten",
+    7: "haven't tried"
+};
+
+const blankContents = {};
+
+function selectChip(word) {
+    // Deselect previous
+    document.querySelectorAll('.word-chip').forEach(c => c.style.outline = '');
+    selectedChip = word;
+    const chipId = 'chip-' + word.replace(' ', '');
+    const chip = document.getElementById(chipId);
+    if (chip) chip.style.outline = '3px solid #764ba2';
+}
+
+function fillBlank(num) {
+    if (!selectedChip) {
+        alert('👆 First click a word from the box above!');
+        return;
+    }
+    blankContents[num] = selectedChip;
+    const blank = document.getElementById('blank-' + num);
+    blank.textContent = selectedChip;
+    blank.classList.add('filled');
+    blank.classList.remove('correct', 'wrong');
+    // Deselect chip
+    document.querySelectorAll('.word-chip').forEach(c => c.style.outline = '');
+    selectedChip = null;
+}
+
+function checkEx7() {
+    let correct = 0;
+    const total = 7;
+    for (let i = 1; i <= total; i++) {
+        const blank = document.getElementById('blank-' + i);
+        const filled = blankContents[i];
+        if (!filled) {
+            blank.classList.remove('correct');
+            blank.classList.add('wrong');
+            continue;
+        }
+        // Check if the verb matches
+        const correctVerb = Object.keys(ex7Answers).find(k => parseInt(k) === i);
+        const correctData = ex7Answers[i];
+        if (filled === correctData.verb || filled.toLowerCase() === correctData.verb.toLowerCase()) {
+            blank.classList.remove('wrong');
+            blank.classList.add('correct');
+            blank.textContent = correctData.form;
+            correct++;
+        } else {
+            blank.classList.remove('correct');
+            blank.classList.add('wrong');
+        }
+    }
+    showFeedback('ex7-feedback', correct, total);
+    updateScore(correct * 15, correct);
+    if (correct === total) launchConfetti();
+}
+
+function resetEx7() {
+    for (let i = 1; i <= 7; i++) {
+        const blank = document.getElementById('blank-' + i);
+        blank.textContent = i + ' ___';
+        blank.className = 'article-blank drop-zone';
+        delete blankContents[i];
+    }
+    document.querySelectorAll('.word-chip').forEach(c => {
+        c.style.outline = '';
+        c.classList.remove('used');
+    });
+    selectedChip = null;
+    document.getElementById('ex7-feedback').className = 'feedback-box';
+}
+
+// ==================== EXERCISE 8 ====================
+const ex8Answers = {
+    annie: 'Paris',
+    hugo: 'London',
+    ari: 'Los Angeles',
+    maya: 'Tokyo'
+};
+
+function checkEx8() {
+    let correct = 0;
+    const people = ['annie', 'hugo', 'ari', 'maya'];
+    people.forEach(p => {
+        const sel = document.getElementById(p + '-city');
+        const val = sel.value;
+        if (val === ex8Answers[p]) {
+            sel.classList.remove('wrong');
+            sel.classList.add('correct');
+            correct++;
+        } else {
+            sel.classList.remove('correct');
+            sel.classList.add('wrong');
+        }
+    });
+    const fb = document.getElementById('ex8-feedback');
+    if (correct === 4) {
+        fb.className = 'feedback-box success';
+        fb.innerHTML = '🎉 Brilliant! You solved the Brain Teaser! Annie → Paris 🇫🇷 | Hugo → London 🇬🇧 | Ari → Los Angeles 🇺🇸 | Maya → Tokyo 🇯🇵';
+        launchConfetti();
+        updateScore(50, 4);
+    } else {
+        fb.className = 'feedback-box partial';
+        fb.innerHTML = `🤔 ${correct}/4 correct. Read the clues again carefully! Remember: Ari has NEVER visited a different country — that means he stayed in the USA!`;
+        updateScore(correct * 10, correct);
+    }
+}
+
+function resetEx8() {
+    ['annie', 'hugo', 'ari', 'maya'].forEach(p => {
+        const sel = document.getElementById(p + '-city');
+        sel.value = '';
+        sel.className = 'city-select';
+    });
+    document.getElementById('ex8-feedback').className = 'feedback-box';
+}
+
+// ==================== FEEDBACK HELPER ====================
+function showFeedback(id, correct, total) {
+    const fb = document.getElementById(id);
+    const pct = Math.round((correct / total) * 100);
+    let stars = '';
+    if (pct === 100) stars = '⭐⭐⭐';
+    else if (pct >= 60) stars = '⭐⭐';
+    else stars = '⭐';
+
+    if (pct === 100) {
+        fb.className = 'feedback-box success';
+        fb.innerHTML = `${stars} Amazing! ${correct}/${total} correct! You're a Present Perfect star! 🚀`;
+    } else if (pct >= 50) {
+        fb.className = 'feedback-box partial';
+        fb.innerHTML = `${stars} Good try! ${correct}/${total} correct. Check the highlighted answers and try again! 💪`;
+    } else {
+        fb.className = 'feedback-box error';
+        fb.innerHTML = `${stars} ${correct}/${total} correct. Don't give up! Review the grammar table and try again! 📖`;
+    }
+}
+
+// ==================== INIT ====================
+window.onload = function() {
+    buildEx2();
+    buildEx3();
+    buildEx4();
+};
+</script>
+</body>
+</html>
